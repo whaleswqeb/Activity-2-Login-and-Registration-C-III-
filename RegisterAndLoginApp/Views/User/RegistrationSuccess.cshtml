@@ -1,0 +1,38 @@
+@model RegisterAndLoginApp.Models.UserModel
+
+@{
+    ViewData["Title"] = "Registration Success";
+}
+
+<h1>Registration Successful!</h1>
+
+<div class="alert alert-success">
+    <h4>Welcome, @Model.Username!</h4>
+    <p>Your account has been created successfully. You can now log in.</p>
+</div>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Username)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Username)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Groups)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Groups)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Index">Go to Login Page</a>
+</div>

@@ -1,0 +1,51 @@
+@model RegisterAndLoginApp.Models.UserModel
+
+@{
+    ViewData["Title"] = "Members Only";
+}
+
+<h1>Members Only - Private Club</h1>
+
+<div class="alert alert-info">
+    <h4>Welcome to the Members Only section!</h4>
+    <p>This page is restricted to users who have successfully logged in.</p>
+</div>
+
+@{
+    var userJson = Context.Session.GetString("User");
+}
+
+@if (!string.IsNullOrEmpty(userJson))
+{
+    <div>
+        <h4>Session Status Report</h4>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Username)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Username)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.Groups)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.Groups)
+            </dd>
+        </dl>
+        <h5>Session Value (JSON):</h5>
+        <pre>@userJson</pre>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        <p>You are not logged in. Please <a asp-action="Index">login</a> first.</p>
+    </div>
+}
+
+<div>
+    <a asp-action="Logout">Logout</a> |
+    <a asp-controller="Home" asp-action="Index">Back to Home</a>
+</div>

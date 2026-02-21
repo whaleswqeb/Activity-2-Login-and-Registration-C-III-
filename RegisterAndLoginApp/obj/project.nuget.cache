@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "mnBe1eL8qzQ=",
+  "success": true,
+  "projectFilePath": "C:\\C#\\RegisterAndLoginApp\\RegisterAndLoginApp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\AnanyaWadhwa\\.nuget\\packages\\servicestack.text\\10.0.6\\servicestack.text.10.0.6.nupkg.sha512"
+  ],
+  "logs": []
+}
